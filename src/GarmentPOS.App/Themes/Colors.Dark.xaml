@@ -1,0 +1,28 @@
+<!-- Dark theme colours. Every screen uses these keys with DynamicResource,
+     so swapping this file for Colors.Light.xaml re-colours the whole app at once. -->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <SolidColorBrush x:Key="BackBrush" Color="#0F172A"/>          <!-- window background -->
+    <SolidColorBrush x:Key="SurfaceBrush" Color="#1E293B"/>       <!-- cards, header, grids -->
+    <SolidColorBrush x:Key="InputBrush" Color="#273449"/>         <!-- text boxes, combo boxes -->
+    <SolidColorBrush x:Key="LineBrush" Color="#334155"/>          <!-- borders and lines -->
+    <SolidColorBrush x:Key="SidebarBrush" Color="#0A0F1E"/>
+    <SolidColorBrush x:Key="SidebarTextBrush" Color="#CBD5E1"/>
+    <SolidColorBrush x:Key="SidebarHoverBrush" Color="#1E293B"/>
+    <SolidColorBrush x:Key="TextBrush" Color="#F1F5F9"/>
+    <SolidColorBrush x:Key="MutedBrush" Color="#94A3B8"/>         <!-- captions, hints -->
+    <SolidColorBrush x:Key="AccentBrush" Color="#4F46E5"/>        <!-- primary buttons, active menu -->
+    <SolidColorBrush x:Key="AccentHoverBrush" Color="#6366F1"/>
+    <SolidColorBrush x:Key="AccentTextBrush" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="HighlightBrush" Color="#A5B4FC"/>     <!-- big numbers -->
+    <SolidColorBrush x:Key="GoldBrush" Color="#F59E0B"/>          <!-- main call-to-action -->
+    <SolidColorBrush x:Key="GoldHoverBrush" Color="#FBBF24"/>
+    <SolidColorBrush x:Key="DangerBrush" Color="#EF4444"/>
+    <SolidColorBrush x:Key="SuccessBrush" Color="#22C55E"/>
+    <SolidColorBrush x:Key="HoverBrush" Color="#334155"/>         <!-- hover on plain buttons -->
+    <SolidColorBrush x:Key="GridHeaderBrush" Color="#273449"/>
+    <SolidColorBrush x:Key="GridHeaderTextBrush" Color="#CBD5E1"/>
+    <SolidColorBrush x:Key="GridAltBrush" Color="#222E42"/>
+    <SolidColorBrush x:Key="GridSelectBrush" Color="#3730A3"/>
+    <SolidColorBrush x:Key="WarningBrush" Color="#78350F"/>       <!-- low stock rows -->
+</ResourceDictionary>

@@ -1,0 +1,65 @@
+<UserControl x:Class="GarmentPOS.App.Pages.SettingsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <WrapPanel>
+            <!-- shop details -->
+            <Border Style="{StaticResource Card}" Width="520" VerticalAlignment="Top">
+                <StackPanel>
+                    <TextBlock Text="🏪  Shop details" Style="{StaticResource Subtitle}"/>
+                    <TextBlock Text="Printed on every receipt." Style="{StaticResource Muted}" Margin="0,0,0,8"/>
+                    <Grid x:Name="ShopForm">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="140"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Text="Shop name" Style="{StaticResource Muted}"/>
+                        <TextBox x:Name="ShopNameBox" Grid.Column="1"/>
+                        <TextBlock Grid.Row="1" Text="Address" Style="{StaticResource Muted}"/>
+                        <TextBox x:Name="AddressBox" Grid.Row="1" Grid.Column="1"/>
+                        <TextBlock Grid.Row="2" Text="Phone" Style="{StaticResource Muted}"/>
+                        <TextBox x:Name="PhoneBox" Grid.Row="2" Grid.Column="1"/>
+                        <TextBlock Grid.Row="3" Text="Currency symbol" Style="{StaticResource Muted}"/>
+                        <TextBox x:Name="CurrencyBox" Grid.Row="3" Grid.Column="1" Width="100" HorizontalAlignment="Left"/>
+                    </Grid>
+                    <Button x:Name="SaveShopButton" Content="Save shop details" Style="{StaticResource PrimaryButton}"
+                            HorizontalAlignment="Left" Margin="140,8,0,0" Click="SaveShop_Click"/>
+                </StackPanel>
+            </Border>
+
+            <StackPanel Width="460">
+                <!-- appearance -->
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="🎨  Appearance" Style="{StaticResource Subtitle}"/>
+                        <RadioButton x:Name="DarkRadio" Content="Dark mode" GroupName="Theme" Checked="Theme_Checked"/>
+                        <RadioButton x:Name="LightRadio" Content="Light mode (better for bright shops / accessibility)" GroupName="Theme" Checked="Theme_Checked"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- security -->
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="🔑  Security" Style="{StaticResource Subtitle}"/>
+                        <Button Content="Change my password" HorizontalAlignment="Left" Click="ChangePassword_Click"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- database -->
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="💾  Local database" Style="{StaticResource Subtitle}"/>
+                        <TextBlock x:Name="DbInfoText" Style="{StaticResource Muted}"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                            <Button x:Name="BackupButton" Content="Back up database…" Style="{StaticResource GoldButton}" Click="Backup_Click"/>
+                            <TextBlock x:Name="BackupStatus" Style="{StaticResource Muted}" Margin="8,0"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </WrapPanel>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,69 @@
+<Window x:Class="GarmentPOS.App.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Garment POS" Width="1366" Height="800" MinWidth="1200" MinHeight="720"
+        WindowState="Maximized" WindowStartupLocation="CenterScreen"
+        FontFamily="Segoe UI" FontSize="14"
+        Background="{DynamicResource BackBrush}" Foreground="{DynamicResource TextBrush}"
+        PreviewKeyDown="Window_PreviewKeyDown">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="240"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ============ Sidebar ============ -->
+        <DockPanel Background="{DynamicResource SidebarBrush}">
+            <!-- brand -->
+            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="20,22,12,18">
+                <Border Width="40" Height="40" CornerRadius="10" Background="{DynamicResource AccentBrush}">
+                    <TextBlock Text="👕" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+                <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+                    <TextBlock x:Name="ShopNameText" Foreground="White" FontWeight="SemiBold" FontSize="15"/>
+                    <TextBlock Text="POS &amp; Inventory" Foreground="{DynamicResource MutedBrush}" FontSize="12"/>
+                </StackPanel>
+            </StackPanel>
+
+            <!-- logged-in user (bottom) -->
+            <Border DockPanel.Dock="Bottom" BorderBrush="{DynamicResource SidebarHoverBrush}" BorderThickness="0,1,0,0" Padding="20,14">
+                <StackPanel Orientation="Horizontal">
+                    <Border Width="36" Height="36" CornerRadius="18" Background="{DynamicResource SidebarHoverBrush}">
+                        <TextBlock x:Name="UserInitial" Foreground="White" FontWeight="SemiBold"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
+                        <TextBlock x:Name="UserNameText" Foreground="White"/>
+                        <TextBlock x:Name="UserRoleText" Foreground="{DynamicResource MutedBrush}" FontSize="12"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <TextBlock DockPanel.Dock="Top" Text="MENU" Foreground="{DynamicResource MutedBrush}" FontSize="11"
+                       FontWeight="SemiBold" Margin="24,4,0,6"/>
+
+            <!-- menu items are added in code (depends on the user's role) -->
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel x:Name="NavPanel" Margin="12,0"/>
+            </ScrollViewer>
+        </DockPanel>
+
+        <!-- ============ Header + page ============ -->
+        <DockPanel Grid.Column="1">
+            <Border DockPanel.Dock="Top" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource LineBrush}"
+                    BorderThickness="0,0,0,1" Padding="24,12,16,12">
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock x:Name="DateText" Style="{StaticResource Muted}" Margin="0,0,16,0"/>
+                        <Button x:Name="ThemeButton" Width="140" Click="Theme_Click"/>
+                        <Button Content="⏻  Logout" Style="{StaticResource DangerButton}" Width="110" Click="Logout_Click"/>
+                    </StackPanel>
+                    <TextBlock x:Name="PageTitle" Style="{StaticResource Title}" VerticalAlignment="Center"/>
+                </DockPanel>
+            </Border>
+
+            <!-- the current page is placed here -->
+            <ContentControl x:Name="PageHost" Margin="18,12,18,18"/>
+        </DockPanel>
+    </Grid>
+</Window>

@@ -1,0 +1,48 @@
+<UserControl x:Class="GarmentPOS.App.Pages.DashboardPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:GarmentPOS.App.Controls">
+    <DockPanel>
+        <!-- 8 stat cards (StatCard = our own control with dependency properties) -->
+        <UniformGrid DockPanel.Dock="Top" Columns="4" Rows="2" Height="220">
+            <c:StatCard x:Name="TodaySales" Title="Today's Net Sales" Icon="💰" StripBrush="{DynamicResource AccentBrush}"/>
+            <c:StatCard x:Name="TodayInvoices" Title="Invoices Today" Icon="🧾" StripBrush="{DynamicResource AccentBrush}"/>
+            <c:StatCard x:Name="TodayItems" Title="Items Sold Today" Icon="🛍" StripBrush="{DynamicResource AccentBrush}"/>
+            <c:StatCard x:Name="MonthSales" Title="This Month" Icon="📅" StripBrush="{DynamicResource GoldBrush}"/>
+            <c:StatCard x:Name="Products" Title="Active Products" Icon="👗" StripBrush="{DynamicResource SuccessBrush}"/>
+            <c:StatCard x:Name="Units" Title="Units in Stock" Icon="📦" StripBrush="{DynamicResource SuccessBrush}"/>
+            <c:StatCard x:Name="LowStock" Title="Low Stock Items" Icon="⚠" StripBrush="{DynamicResource DangerBrush}"/>
+            <c:StatCard x:Name="Loans" Title="Outstanding Loans" Icon="💳" StripBrush="{DynamicResource DangerBrush}"/>
+        </UniformGrid>
+
+        <!-- quick actions -->
+        <WrapPanel DockPanel.Dock="Top" Margin="2,8,0,4">
+            <Button Content="🛒  New Sale (F2)" Style="{StaticResource GoldButton}" Height="40" Click="NewSale_Click"/>
+            <Button Content="📦  Inventory" Style="{StaticResource PrimaryButton}" Height="40" Click="Inventory_Click"/>
+            <Button Content="🧾  Invoices" Style="{StaticResource PrimaryButton}" Height="40" Click="Invoices_Click"/>
+            <Button Content="💵  Cashout" Style="{StaticResource PrimaryButton}" Height="40" Click="Cashout_Click"/>
+            <Button Content="↻  Refresh" Height="40" Click="Refresh_Click"/>
+            <TextBlock x:Name="LoadingText" Style="{StaticResource Muted}" Margin="12,0"/>
+        </WrapPanel>
+
+        <!-- recent invoices + low stock -->
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="3*"/>
+                <ColumnDefinition Width="2*"/>
+            </Grid.ColumnDefinitions>
+            <Border Style="{StaticResource Card}">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Text="Recent invoices" Style="{StaticResource Subtitle}"/>
+                    <DataGrid x:Name="RecentGrid"/>
+                </DockPanel>
+            </Border>
+            <Border Grid.Column="1" Style="{StaticResource Card}">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Text="Low stock - reorder soon" Style="{StaticResource Subtitle}"/>
+                    <DataGrid x:Name="LowStockGrid"/>
+                </DockPanel>
+            </Border>
+        </Grid>
+    </DockPanel>
+</UserControl>

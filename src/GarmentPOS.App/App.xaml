@@ -1,0 +1,16 @@
+<Application x:Class="GarmentPOS.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:h="clr-namespace:GarmentPOS.App.Helpers"
+             ShutdownMode="OnExplicitShutdown">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <!-- index 0 = colours. Ui.SetTheme() swaps this one for Dark / Light mode -->
+                <ResourceDictionary Source="Themes/Colors.Dark.xaml"/>
+                <ResourceDictionary Source="Themes/Styles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <h:PositiveConverter x:Key="Positive"/>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
